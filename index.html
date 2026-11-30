@@ -13,7 +13,7 @@
 <meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE refined, calm, editorial: the person's own mock-up sets the look
    IDEA a quiet gallery page with one iridescent glass object, as in her reference design
@@ -100,6 +100,12 @@ footer{color:var(--soft);font-size:14px;padding:22px max(5vw,16px) 30px;backgrou
 .tabs a:focus-visible{outline:3px solid var(--lav);outline-offset:2px}
 .cards.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:700px){.cards.c2{grid-template-columns:minmax(0,1fr)}}
+.rit{align-items:start}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.shots img{width:100%;border-radius:16px;border:1px solid var(--line);box-shadow:0 18px 40px -24px rgba(95,143,240,.5);display:block}
+.rit .wtext p{color:var(--ink)}
+.rt{font-family:'Plus Jakarta Sans',Inter,sans-serif;font-weight:800;letter-spacing:-.03em;font-style:normal}
+.rt>span{color:#0055FF}
 .past{margin-top:clamp(40px,6vw,64px)}
 @media(max-width:430px){.tabs .long{display:none}}
 .shead{padding-top:clamp(36px,6vw,80px)}
@@ -334,6 +340,18 @@ h3{font-size:21px}
 <section class="band" style="padding-top:0" aria-label="Current projects">
 <div class="wrap">
 <div class="cards c2">
+<article class="card wide rit">
+<div class="wtext">
+<div class="tag">Experiment · Prototype</div>
+<h3><span class="rt">ritme<span>.</span></span> an energy based workout planner</h3>
+<p>Imagine ClassPass weekly planning, personalised to your calendar and energy levels, in just 5 minutes instead of lengthy planning.</p>
+<p>That's why <span class="rt">ritme<span>.</span></span> starts with how you feel. A 30-second morning check-in on energy, sleep, stress and mood, or data from your wearable, shapes a plan for today and the week.</p>
+<p>Then it matches you with the right studios and activity: studios, classes, spas and massage near home, chosen for your energy that day and slotted into the free gaps in your calendar so you can keep up with your habits.</p>
+<ul><li><strong>Check-in:</strong> how is your energy today?</li><li><strong>Today:</strong> the best-fit sessions and studios</li><li><strong>Week:</strong> a weekly plan proposal</li><li><strong>Explore:</strong> nearby studios matched to your current needs</li></ul>
+<p style="margin-top:16px"><a class="pill dark" href="prototype/ritme.html" target="_blank" rel="noopener">Try it out <svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></p>
+</div>
+<div class="shots"><img src="img/ritme-checkin.jpg" alt="Ritme morning check-in screen with energy, sleep, stress and mood options"><img src="img/ritme-today.jpg" alt="Ritme Today screen recommending a 50-minute strength session in a free calendar slot"></div>
+</article>
 <article class="card">
 <div class="tag"><img class="lg" src="img/logo-mmwfy.png" alt="Make your Money work for You logo">Financial education · Ongoing</div>
 <h3>Make your Money work for You</h3>
@@ -343,11 +361,6 @@ h3{font-size:21px}
 <div class="tag"><img class="lg" src="img/logo-humanintech.png" alt="humanintechworld logo">Ideas and content</div>
 <h3>humanintechworld</h3>
 <p>Exploring how AI shapes everyday life, through the lens of art, science and humanism.</p>
-</article>
-<article class="card">
-<div class="tag">In design</div>
-<h3>Energy and wellness for women 30+</h3>
-<p>Energy, movement and health in one place: online practices plus hand-picked local studios. Website first, then mobile.</p>
 </article>
 <article class="card">
 <div class="tag">Personal system</div>
