@@ -23,7 +23,7 @@
    LAYOUT laptop: text left, glass art bleeding off the right edge; phone: text, art, pillars */
 :root{color-scheme:light;--bg:#f8f3ed;--bg2:#f2ebe3;--ink:#1d2024;--soft:#5d6168;--line:#e2d9cf;--card:rgba(255,255,255,.62);--lav:#8a7de6;--blue:#5f8ff0;--teal:#4fc2b2;--irid:linear-gradient(100deg,#8a7de6 0%,#5f8ff0 50%,#4fc2b2 100%)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:80px;scroll-behavior:smooth;background:var(--bg)}
+html{scroll-padding-top:130px;scroll-behavior:smooth;background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
 strong{font-weight:600;color:var(--ink)}
@@ -98,6 +98,10 @@ footer{color:var(--soft);font-size:14px;padding:22px max(5vw,16px) 30px;backgrou
 .tabs a{text-decoration:none;font-size:15px;padding:9px 16px;border-radius:999px;white-space:nowrap;color:var(--soft)}
 .tabs a[aria-selected=true]{background:var(--ink);color:#fff}
 .tabs a:focus-visible{outline:3px solid var(--lav);outline-offset:2px}
+.cards.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:700px){.cards.c2{grid-template-columns:minmax(0,1fr)}}
+.past{margin-top:clamp(40px,6vw,64px)}
+@media(max-width:430px){.tabs .long{display:none}}
 .shead{padding-top:clamp(36px,6vw,80px)}
 .shead h1{font-size:clamp(40px,5.6vw,76px);line-height:1.02;max-width:18ch;margin-bottom:20px}
 .lede2{font-size:18px;color:var(--soft);max-width:58ch}
@@ -126,17 +130,64 @@ footer{color:var(--soft);font-size:14px;padding:22px max(5vw,16px) 30px;backgrou
 .ph img{width:100%;height:clamp(220px,26vw,340px);object-fit:cover;border-radius:14px;display:block;background:var(--bg2)}
 .ph.one img{height:clamp(240px,34vw,460px)}
 @media(max-width:600px){.tl::before{display:none}.yr{grid-template-columns:minmax(0,1fr)}.yr>h2{position:static;text-align:left;margin-bottom:12px}.yr>h2::after{display:none}.yr>div{border-left:2px solid #8fa6ee;padding-left:16px}.tabs a{padding:8px 12px;font-size:14px}nav .name{font-size:20px}}
+.card .tag:has(.lg){display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.lg{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--ink);color:#fff;font:600 13px Inter,sans-serif;letter-spacing:0;flex:none;object-fit:cover}
+img.lg{height:36px;width:auto;max-width:150px;object-fit:contain;background:#fff;border:1px solid var(--line);padding:0}
+.kind{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.lg+.lg{margin-left:-2px}
+@media(max-width:700px){
+nav .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 12px;padding:10px 16px}
+nav .name{font-size:22px;margin:0}
+nav>.wrap>.pill{grid-column:2;grid-row:1;min-height:40px;padding:0 16px;font-size:15px;display:inline-flex}
+nav .tabs{grid-column:1/-1;grid-row:2}
+nav .tabs a{flex:1;text-align:center;padding:8px 10px;font-size:14px}
+.band{padding-block:36px}
+.hero{padding-top:20px}
+.art{height:200px}
+.hero h1{font-size:clamp(38px,10.5vw,48px);margin-bottom:20px}
+.hero .who,.hero .help{font-size:17px}
+.eyebrow{font-size:12px;letter-spacing:.16em;margin-bottom:14px}
+.pillars{margin-top:28px}
+.facts{gap:10px}
+.facts b{font-size:34px}
+.facts span{font-size:14px}
+h2{font-size:30px}
+.intro p{font-size:17px}
+.card{padding:20px;border-radius:16px}
+.card:hover{transform:none}
+h3{font-size:21px}
+.cards{gap:14px;margin-top:20px}
+.skills{gap:20px}
+.shead h1{font-size:clamp(38px,10vw,48px)}
+.ph{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.ph img{height:180px}
+.ph.one img{height:240px}
+.ph img:only-child,.ph img:last-child:nth-child(odd){grid-column:1/-1}
+.ev{padding:16px}
+.ev h3{font-size:20px}
+.contact h2{font-size:34px}
+.btns .pill{flex:1;justify-content:center}
+}
 @media(max-width:1000px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}nav .name::after{display:none}}
 @media(max-width:860px){.hgrid,.two{grid-template-columns:minmax(0,1fr)}.card.wide{grid-template-columns:minmax(0,1fr)}.art{order:-1;height:320px;margin:0 calc(-1 * max(5vw,16px)) 8px}.hgrid .txt{order:0}}
 @media(max-width:600px){.pillars{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}.pillars div:nth-child(3){border-left:0;padding-left:0}nav .links{gap:2px 16px}nav .links a{font-size:15px}nav>.wrap>.pill{min-height:44px;padding:0 18px}nav .name{font-size:22px}.facts div{padding:16px}}
 @media(max-width:480px){.wfig{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.float{animation:none}.card{transition:none}}
+@media(max-width:700px){
+.hero{position:relative}
+.hero .hgrid{display:block}
+.hero .art{position:absolute;top:18px;right:10px;width:128px;height:128px;margin:0;z-index:0;pointer-events:none}
+.hero .txt{position:relative;z-index:1}
+.hero .art svg>:not(defs):not(.float){display:none}
+.hero .eyebrow{max-width:58%;line-height:1.7;margin-bottom:0;min-height:128px}
+.hero h1{margin-top:0}
+}
 </style>
 </head>
 <body>
 <nav aria-label="Main"><div class="wrap">
 <a class="name" href="#top">Catrinel Fratean</a>
-<div class="tabs" role="tablist" aria-label="Pages"><a role="tab" href="#top" id="t-career" aria-selected="true">Career</a><a role="tab" href="#speaking" id="t-speaking" aria-selected="false">Speaking &amp; community</a></div>
+<div class="tabs" role="tablist" aria-label="Pages"><a role="tab" href="#top" id="t-career" aria-selected="true">Career</a><a role="tab" href="#speaking" id="t-speaking" aria-selected="false">Speaking<span class="long"> &amp; community</span></a><a role="tab" href="#portfolio" id="t-portfolio" aria-selected="false">Portfolio</a></div>
 <a class="pill" href="https://calendly.com/catrinel_fratean/30min" target="_blank" rel="noopener">Let's talk <svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
 </div></nav>
 
@@ -206,64 +257,40 @@ footer{color:var(--soft);font-size:14px;padding:22px max(5vw,16px) 30px;backgrou
 <h2>Selected work and <em>results</em></h2>
 <div class="cards">
 <article class="card">
-<div class="tag">Veepee · Nov 2022 – 2026</div>
+<div class="tag"><img class="lg" src="img/logo-veepee.png" alt="Veepee logo">Veepee · Nov 2022 – 2026</div>
 <h3><span class="stop" aria-hidden="true"></span>Head of Product</h3>
 <p>Led product strategy from initiatives to OKRs and roadmaps, and ran product operations from idea to launch across 60+ product teams. Acted as chief of staff for strategic planning.</p>
 <ul><li>Designed and ran the product reorg for the new business strategy and AI transformation</li><li>Set one planning rhythm for 60+ teams</li></ul>
 </article>
 <article class="card">
-<div class="tag">Veepee · AI transformation</div>
+<div class="tag"><img class="lg" src="img/logo-veepee.png" alt="Veepee logo">Veepee · AI transformation</div>
 <h3><span class="stop" aria-hidden="true"></span>Driving GenAI adoption</h3>
 <p>One of the leaders shaping Veepee's vision for GenAI and automation, from AI literacy to scaling what works.</p>
 <ul><li><strong>20+</strong> GenAI features launched a year</li><li><strong>500+</strong> people trained on AI and internal tools</li><li>Co-created the vision for an internal agentic platform for 2026</li></ul>
 </article>
 <article class="card">
-<div class="tag">Fotocolaj.ro · 2014 – 2021</div>
+<div class="tag"><img class="lg" src="img/logo-fotocolaj.png" alt="Fotocolaj logo">Fotocolaj.ro · 2014 – 2021</div>
 <h3><span class="stop" aria-hidden="true"></span>Founder, built and sold</h3>
 <p>Built Romania's first cloud photobook design platform with a small team of engineers and a marketer.</p>
 <ul><li>Raised <strong>€20k</strong> in the first year</li><li>Tripled turnover every year</li><li>Sold the business in 2021</li></ul>
 </article>
 <article class="card">
-<div class="tag">ThoughtWorks · 2019 – 2022</div>
+<div class="tag"><img class="lg" src="img/logo-thoughtworks.png" alt="Thoughtworks logo">ThoughtWorks · 2019 – 2022</div>
 <h3><span class="stop" aria-hidden="true"></span>Lead Product Manager</h3>
 <p>Product leadership for global clients across three industries.</p>
 <ul><li>Healthcare: doctor–patient communication product for a pharma client</li><li>Retail: two projects enabling flexible pricing and promotions</li><li>Logistics: pricing and content for a delivery platform in 20+ countries</li></ul>
 </article>
 <article class="card">
-<div class="tag">Evozon Systems · 2016 – 2018</div>
+<div class="tag"><img class="lg" src="img/logo-evozon.png" alt="Evozon logo">Evozon Systems · 2016 – 2018</div>
 <h3><span class="stop" aria-hidden="true"></span>Delivery and Product Manager</h3>
 <p>Grew a software delivery business and its innovation programme.</p>
 <ul><li>Grew the team from <strong>30 to 80</strong>, including the first mobile team</li><li>Grew clients from <strong>5 to 15</strong></li><li>Innovation programme: <strong>2 of 5</strong> startups won investment</li><li>Set up and coordinated 2 Atelierul Digital hubs with Google Romania, in Cluj and Timișoara, building digital skills for small businesses</li></ul>
 </article>
 <article class="card">
-<div class="tag">EY and KPMG · 2008 – 2015</div>
+<div class="tag"><img class="lg" src="img/logo-ey.png" alt="EY logo"><img class="lg" src="img/logo-kpmg.png" alt="KPMG logo">EY and KPMG · 2008 – 2015</div>
 <h3><span class="stop" aria-hidden="true"></span>Finance foundations</h3>
 <p>Financial audit at EY and restructuring advice at KPMG: the business and numbers base under everything since.</p>
 <ul><li>Strategy, budgeting and loan negotiations with lenders</li><li>C-level client work</li><li>Trained and mentored teams of 6 to 15</li></ul>
-</article>
-</div>
-</div>
-</section>
-
-<section class="band now" id="now">
-<div class="wrap">
-<h2>What I'm building <em>now</em></h2>
-<p>Projects of my own around AI, health and financial wellbeing. Built carefully, funded independently, with ethics first.</p>
-<div class="cards">
-<article class="card">
-<div class="tag">Ongoing</div>
-<h3>Women and investing</h3>
-<p>Helping women gain the confidence to start investing, one woman at a time, and sharing what I learn with small groups.</p>
-</article>
-<article class="card">
-<div class="tag">In design</div>
-<h3>Energy and wellness for women 30+</h3>
-<p>Energy, movement and health in one place: online practices plus hand-picked local studios. Website first, then mobile.</p>
-</article>
-<article class="card">
-<div class="tag">Personal system</div>
-<h3>A second brain for founders</h3>
-<p>A folder-based knowledge system with AI agents that helps me run several new ventures at once.</p>
 </article>
 </div>
 </div>
@@ -296,6 +323,55 @@ footer{color:var(--soft);font-size:14px;padding:22px max(5vw,16px) 30px;backgrou
 </section>
 </main>
 
+<main id="portfolio" class="view" hidden>
+<header class="band shead">
+<div class="wrap">
+<div class="eyebrow">Portfolio · Ventures · Experiments</div>
+<h1>What I'm <em>building now.</em></h1>
+<p class="lede2">Projects of my own around AI, health and financial wellbeing. Built carefully, funded independently, with ethics first.</p>
+</div>
+</header>
+<section class="band" style="padding-top:0" aria-label="Current projects">
+<div class="wrap">
+<div class="cards c2">
+<article class="card">
+<div class="tag"><img class="lg" src="img/logo-mmwfy.png" alt="Make your Money work for You logo">Financial education · Ongoing</div>
+<h3>Make your Money work for You</h3>
+<p>Helping women gain the confidence to start investing, one woman at a time, and sharing what I learn with small groups.</p>
+</article>
+<article class="card">
+<div class="tag"><img class="lg" src="img/logo-humanintech.png" alt="humanintechworld logo">Ideas and content</div>
+<h3>humanintechworld</h3>
+<p>Exploring how AI shapes everyday life, through the lens of art, science and humanism.</p>
+</article>
+<article class="card">
+<div class="tag">In design</div>
+<h3>Energy and wellness for women 30+</h3>
+<p>Energy, movement and health in one place: online practices plus hand-picked local studios. Website first, then mobile.</p>
+</article>
+<article class="card">
+<div class="tag">Personal system</div>
+<h3>A second brain for founders</h3>
+<p>A folder-based knowledge system with AI agents that helps me run several new ventures at once.</p>
+</article>
+</div>
+<h2 class="past">Earlier <em>ventures</em></h2>
+<div class="cards">
+<article class="card">
+<div class="tag"><img class="lg" src="img/logo-fotocolaj.png" alt="Fotocolaj logo">Founder · 2014 – 2021 · Exited</div>
+<h3>Fotocolaj</h3>
+<p>Romania's first cloud photobook design platform. Raised €20k in the first year, tripled turnover every year, and sold in 2021.</p>
+</article>
+<article class="card">
+<div class="tag"><img class="lg" src="img/pc-logo.png" alt="The Product Circle logo">Co-founder · 2023 – 2024</div>
+<h3>The Product Circle</h3>
+<p>A close community of product managers in Barcelona, built around small dinners each focused on one topic. Connect, learn and elevate.</p>
+<p class="lnk"><a href="https://www.linkedin.com/company/theproductcircle/" target="_blank" rel="noopener">The Product Circle on LinkedIn ↗</a></p>
+</article>
+</div>
+</div>
+</section>
+</main>
 <section class="band contact" id="contact">
 <div class="wrap">
 <h2>Let's talk about product, AI or <em>wellbeing.</em></h2>
@@ -311,26 +387,27 @@ footer{color:var(--soft);font-size:14px;padding:22px max(5vw,16px) 30px;backgrou
 <script>
 {
 const EV=[
-{y:2024,kind:'University course · Harbour Space, Barcelona',t:'AI-enabled product management',d:'Taught a course on AI-enabled product management, using how VeepeeTech organised its product teams around AI as a live case study, for students in the room and online.',img:[['2024-hs-2','Catrinel teaching at Harbour Space in front of a slide introducing Veepee, with remote students on a screen'],['2024-hs-1','Catrinel presenting a slide on VeepeeTech organisation and use of AI'],['2024-hs-3','Catrinel explaining a point during the course']]},
+{y:2024,lg:[['harbourspace','Harbour Space']],kind:'University course · Harbour Space, Barcelona',t:'AI-enabled product management',d:'Taught a course on AI-enabled product management, using how VeepeeTech organised its product teams around AI as a live case study, for students in the room and online.',img:[['2024-hs-2','Catrinel teaching at Harbour Space in front of a slide introducing Veepee, with remote students on a screen'],['2024-hs-1','Catrinel presenting a slide on VeepeeTech organisation and use of AI'],['2024-hs-3','Catrinel explaining a point during the course']]},
 {y:2024,kind:'Community · Co-founder · Barcelona · 2023 – 2024',logo:'pc-logo.png',t:'The Product Circle',sub:'Navigating product horizons together',d:'Co-created a tight-knit community of product managers in Barcelona and ran it for a year. Our mission was simple: connect, learn and elevate. Over intimate dinners, each focused on one topic, members shared experiences, insights and expertise, and built lasting connections with peers who understand the job.',link:['The Product Circle on LinkedIn','https://www.linkedin.com/company/theproductcircle/'],img:[['pc-2','A small Product Circle dinner in a Barcelona bar'],['pc-3','A long-table Product Circle dinner with a dozen product managers'],['pc-4','The welcome card from the first Product Circle Dinner, next to a candle']]},
-{y:2023,kind:'Talk · FYFN, Tech Barcelona',t:'Driving innovation through GenAI at Veepee',d:'Shared how Veepee deployed GenAI features, including VeepeeChat, an internal AI assistant for business, coding and productivity tasks.',img:[['2023-4yfn-1','Catrinel on stage at Ágora Port de Barcelona with the slide Driving innovation through GenAI at Veepee'],['2023-4yfn-2','Catrinel presenting VeepeeChat and its assistants']]},
+{y:2023,lg:[['4yfn','4YFN'],['techbarcelona','Tech Barcelona']],kind:'Talk · 4YFN, Tech Barcelona',t:'Driving innovation through GenAI at Veepee',d:'Shared how Veepee deployed GenAI features, including VeepeeChat, an internal AI assistant for business, coding and productivity tasks.',img:[['2023-4yfn-1','Catrinel on stage at Ágora Port de Barcelona with the slide Driving innovation through GenAI at Veepee'],['2023-4yfn-2','Catrinel presenting VeepeeChat and its assistants']]},
 {y:2023,kind:'Talk · Apiumhub, Barcelona',t:'Cultivating innovation at VeepeeTech: leveraging AI for product delivery',d:'How 63 product teams across 13 tribes organised around AI, and how more than half of them were already working on GenAI topics.',img:[['2023-apium','Catrinel presenting a slide on VeepeeTech organisation and use of AI']]},
 {y:2022,kind:'Certification · Yoga teacher training',t:'Graduated: 200-hour Contemporary Vinyasa Yoga Teacher Training',d:'Completed a 200-hour Contemporary Vinyasa yoga teacher training (YTT). During the course I presented Soothing yoga, a personalised wellbeing experience designed to build calm, joy and connection to self.',img:[['2022-yoga','Catrinel presenting Soothing yoga to a group seated on yoga mats']]},
-{y:2019,kind:'Workshop · The Woman Entrepreneurship Workshops',t:'Always be ready to pitch!',d:'Spoke to women entrepreneurs about pitching, then worked with small groups at their tables on their own pitches.',img:[['2019-woman-1','Catrinel speaking at The Woman Entrepreneurship Workshops'],['2019-woman-2','Catrinel coaching a table of women entrepreneurs']]},
+{y:2019,lg:[['thewoman','The Woman']],kind:'Workshop · The Woman Entrepreneurship Workshops',t:'Always be ready to pitch!',d:'Spoke to women entrepreneurs about pitching, then worked with small groups at their tables on their own pitches.',img:[['2019-woman-1','Catrinel speaking at The Woman Entrepreneurship Workshops'],['2019-woman-2','Catrinel coaching a table of women entrepreneurs']]},
 {y:2019,kind:'Seminar facilitation · Berlin',t:'Leads seminar',d:'Facilitated a future-thinking session where participants mapped their vision of tomorrow’s cities, from diversity and equality to connected, car-free spaces.',img:[['2019-berlin','Catrinel facilitating in front of a wall of sticky notes']]},
-{y:2019,kind:'Mentoring · iXperiment high school accelerator',t:'Pitching and mentoring young founders',d:'Returned to iXperiment to speak about pitching and mentor high school teams on their startup ideas.',img:[['2019-ix','Catrinel smiling while speaking to high school students']]},
-{y:2017,kind:'Mentoring · iXperiment high school accelerator',t:'Pitching and mentoring young founders',d:'Speaking about pitching and mentoring the teams at the accelerator, supported by Banca Transilvania.',img:[['2017-ix','Catrinel presenting next to a flip chart at iXperiment']]},
-{y:2016,kind:'Mentoring · iXperiment high school accelerator',t:'Mentorship for high school entrepreneurs',d:'Spoke about pitching and mentored teams one to one as they shaped their first business ideas.',img:[['2016-ix-1','Catrinel speaking to students at iXperiment'],['2016-ix-2','Catrinel in a one-to-one mentoring conversation']]},
-{y:2015,kind:'Pitch · Fotocolaj',t:'Pitching Fotocolaj',d:'Pitched Fotocolaj, Romania’s first cloud photobook design platform: “Memories made easy!”',img:[['2015-foto','Catrinel pitching Fotocolaj on stage with a microphone']]}];
+{y:2019,lg:[['ixperiment','iXperiment']],kind:'Mentoring · iXperiment high school accelerator',t:'Pitching and mentoring young founders',d:'Returned to iXperiment to speak about pitching and mentor high school teams on their startup ideas.',img:[['2019-ix','Catrinel smiling while speaking to high school students']]},
+{y:2017,lg:[['ixperiment','iXperiment']],kind:'Mentoring · iXperiment high school accelerator',t:'Pitching and mentoring young founders',d:'Speaking about pitching and mentoring the teams at the accelerator, supported by Banca Transilvania.',img:[['2017-ix','Catrinel presenting next to a flip chart at iXperiment']]},
+{y:2016,lg:[['ixperiment','iXperiment']],kind:'Mentoring · iXperiment high school accelerator',t:'Mentorship for high school entrepreneurs',d:'Spoke about pitching and mentored teams one to one as they shaped their first business ideas.',img:[['2016-ix-1','Catrinel speaking to students at iXperiment'],['2016-ix-2','Catrinel in a one-to-one mentoring conversation']]},
+{y:2015,lg:[['fotocolaj','Fotocolaj']],kind:'Pitch · Fotocolaj',t:'Pitching Fotocolaj',d:'Pitched Fotocolaj, Romania’s first cloud photobook design platform: “Memories made easy!”',img:[['2015-foto','Catrinel pitching Fotocolaj on stage with a microphone']]}];
 const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const years=[...new Set(EV.map(e=>e.y))].sort((a,b)=>b-a);
-document.getElementById('tl').innerHTML=years.map(y=>`<li class="yr" id="y${y}"><h2>${y}</h2><div>${EV.filter(e=>e.y===y).map(e=>`<article class="ev"><div class="kind">${esc(e.kind)}</div>${e.logo?`<div class="evh"><img class="logo" src="img/${e.logo}" alt="${esc(e.t)} logo"><div><h3>${esc(e.t)}</h3>${e.sub?`<div class="sub">${esc(e.sub)}</div>`:''}</div></div>`:`<h3>${esc(e.t)}</h3>`}<p>${esc(e.d)}</p>${e.link?`<p class="lnk"><a href="${esc(e.link[1])}" target="_blank" rel="noopener">${esc(e.link[0])} ↗</a></p>`:''}<div class="ph${e.img.length===1?' one':''}">${e.img.map(([f,a])=>`<img src="img/${f}.jpg" alt="${esc(a)}" loading="lazy">`).join('')}</div></article>`).join('')}</div></li>`).join('');
+document.getElementById('tl').innerHTML=years.map(y=>`<li class="yr" id="y${y}"><h2>${y}</h2><div>${EV.filter(e=>e.y===y).map(e=>`<article class="ev"><div class="kind">${(e.lg||[]).map(([f,a])=>`<img class="lg" src="img/logo-${f}.png" alt="${esc(a)} logo">`).join('')}<span>${esc(e.kind)}</span></div>${e.logo?`<div class="evh"><img class="logo" src="img/${e.logo}" alt="${esc(e.t)} logo"><div><h3>${esc(e.t)}</h3>${e.sub?`<div class="sub">${esc(e.sub)}</div>`:''}</div></div>`:`<h3>${esc(e.t)}</h3>`}<p>${esc(e.d)}</p>${e.link?`<p class="lnk"><a href="${esc(e.link[1])}" target="_blank" rel="noopener">${esc(e.link[0])} ↗</a></p>`:''}<div class="ph${e.img.length===1?' one':''}">${e.img.map(([f,a])=>`<img src="img/${f}.jpg" alt="${esc(a)}" loading="lazy">`).join('')}</div></article>`).join('')}</div></li>`).join('');
 document.getElementById('ychips').innerHTML=years.map(y=>`<a href="#speaking" data-y="${y}">${y}</a>`).join('');
-const vC=document.getElementById('career'),vS=document.getElementById('speaking'),tC=document.getElementById('t-career'),tS=document.getElementById('t-speaking');
-const show=()=>{const sp=location.hash==='#speaking'||/^#y\d{4}$/.test(location.hash);vC.hidden=sp;vS.hidden=!sp;tC.setAttribute('aria-selected',!sp);tS.setAttribute('aria-selected',sp);};
-window.addEventListener('hashchange',()=>{show();if(location.hash==='#speaking')window.scrollTo(0,0);});
+const V={career:'t-career',speaking:'t-speaking',portfolio:'t-portfolio'};
+const show=()=>{const h=location.hash;const cur=h==='#portfolio'?'portfolio':(h==='#speaking'||/^#y\d{4}$/.test(h))?'speaking':'career';for(const k in V){document.getElementById(k).hidden=k!==cur;document.getElementById(V[k]).setAttribute('aria-selected',k===cur);}};
+window.addEventListener('hashchange',()=>{show();if(location.hash==='#speaking'||location.hash==='#portfolio')window.scrollTo(0,0);});
 document.getElementById('ychips').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();document.getElementById('y'+a.dataset.y).scrollIntoView({behavior:'smooth'});});
-show();
+show();if(location.hash==='#portfolio'||location.hash==='#speaking')requestAnimationFrame(()=>window.scrollTo(0,0));
+{const sv=document.querySelector('.hero .art svg'),mq=matchMedia('(max-width:700px)'),fit=()=>sv&&sv.setAttribute('viewBox',mq.matches?'176 116 368 368':'0 0 640 700');fit();mq.addEventListener('change',fit);}
 const dg=document.getElementById('dots');let h='';for(let r=0;r<6;r++)for(let c=0;c<8;c++)h+=`<circle cx="${430+c*28}" cy="${40+r*28}" r="2" fill="#7f8fb8" opacity="${(0.25+0.6*c/7).toFixed(2)}"/>`;dg.innerHTML=h;
 }
 </script>
