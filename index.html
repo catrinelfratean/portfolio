@@ -194,7 +194,7 @@ h3{font-size:21px}
 <nav aria-label="Main"><div class="wrap">
 <a class="name" href="#top">Catrinel Fratean</a>
 <div class="tabs" role="tablist" aria-label="Pages"><a role="tab" href="#top" id="t-career" aria-selected="true">Career</a><a role="tab" href="#speaking" id="t-speaking" aria-selected="false">Speaking<span class="long"> &amp; community</span></a><a role="tab" href="#portfolio" id="t-portfolio" aria-selected="false">Portfolio</a></div>
-<a class="pill" href="https://calendly.com/catrinel_fratean/30min" target="_blank" rel="noopener">Let's talk <svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+<a class="pill" data-goatcounter-click="lets-talk-top" href="https://calendly.com/catrinel_fratean/30min" target="_blank" rel="noopener">Let's talk <svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
 </div></nav>
 
 <main id="career" class="view">
@@ -348,7 +348,7 @@ h3{font-size:21px}
 <p>That's why <span class="rt">ritme<span>.</span></span> starts with how you feel. A 30-second morning check-in on energy, sleep, stress and mood, or data from your wearable, shapes a plan for today and the week.</p>
 <p>Then it matches you with the right studios and activity: studios, classes, spas and massage near home, chosen for your energy that day and slotted into the free gaps in your calendar so you can keep up with your habits.</p>
 <ul><li><strong>Check-in:</strong> how is your energy today?</li><li><strong>Today:</strong> the best-fit sessions and studios</li><li><strong>Week:</strong> a weekly plan proposal</li><li><strong>Explore:</strong> nearby studios matched to your current needs</li></ul>
-<p style="margin-top:16px"><a class="pill dark" href="prototype/ritme.html" target="_blank" rel="noopener">Try it out <svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></p>
+<p style="margin-top:16px"><a class="pill dark" data-goatcounter-click="ritme-try-it" href="prototype/ritme.html" target="_blank" rel="noopener">Try it out <svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></p>
 </div>
 <div class="shots"><img src="img/ritme-checkin.jpg" alt="Ritme morning check-in screen with energy, sleep, stress and mood options"><img src="img/ritme-today.jpg" alt="Ritme Today screen recommending a 50-minute strength session in a free calendar slot"></div>
 </article>
@@ -390,8 +390,8 @@ h3{font-size:21px}
 <h2>Let's talk about product, AI or <em>wellbeing.</em></h2>
 <p>Building with AI, growing a product team, or starting something new? I’d love to hear about it. Based in Barcelona, working across Europe.</p>
 <div class="btns">
-<a class="pill dark" href="https://calendly.com/catrinel_fratean/30min" target="_blank" rel="noopener">Let's talk <svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-<a class="pill" href="https://www.linkedin.com/in/catrinelfratean/" aria-label="LinkedIn profile"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2.5 2.5 0 0 1 5 0v4M12 10v7"/></svg>LinkedIn</a>
+<a class="pill dark" data-goatcounter-click="lets-talk-contact" href="https://calendly.com/catrinel_fratean/30min" target="_blank" rel="noopener">Let's talk <svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+<a class="pill" data-goatcounter-click="linkedin" href="https://www.linkedin.com/in/catrinelfratean/" aria-label="LinkedIn profile"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2.5 2.5 0 0 1 5 0v4M12 10v7"/></svg>LinkedIn</a>
 </div>
 </div>
 </section>
@@ -416,7 +416,7 @@ const years=[...new Set(EV.map(e=>e.y))].sort((a,b)=>b-a);
 document.getElementById('tl').innerHTML=years.map(y=>`<li class="yr" id="y${y}"><h2>${y}</h2><div>${EV.filter(e=>e.y===y).map(e=>`<article class="ev"><div class="kind">${(e.lg||[]).map(([f,a])=>`<img class="lg" src="img/logo-${f}.png" alt="${esc(a)} logo">`).join('')}<span>${esc(e.kind)}</span></div>${e.logo?`<div class="evh"><img class="logo" src="img/${e.logo}" alt="${esc(e.t)} logo"><div><h3>${esc(e.t)}</h3>${e.sub?`<div class="sub">${esc(e.sub)}</div>`:''}</div></div>`:`<h3>${esc(e.t)}</h3>`}<p>${esc(e.d)}</p>${e.link?`<p class="lnk"><a href="${esc(e.link[1])}" target="_blank" rel="noopener">${esc(e.link[0])} ↗</a></p>`:''}<div class="ph${e.img.length===1?' one':''}">${e.img.map(([f,a])=>`<img src="img/${f}.jpg" alt="${esc(a)}" loading="lazy">`).join('')}</div></article>`).join('')}</div></li>`).join('');
 document.getElementById('ychips').innerHTML=years.map(y=>`<a href="#speaking" data-y="${y}">${y}</a>`).join('');
 const V={career:'t-career',speaking:'t-speaking',portfolio:'t-portfolio'};
-const show=()=>{const h=location.hash;const cur=h==='#portfolio'?'portfolio':(h==='#speaking'||/^#y\d{4}$/.test(h))?'speaking':'career';for(const k in V){document.getElementById(k).hidden=k!==cur;document.getElementById(V[k]).setAttribute('aria-selected',k===cur);}};
+const show=()=>{const h=location.hash;const cur=h==='#portfolio'?'portfolio':(h==='#speaking'||/^#y\d{4}$/.test(h))?'speaking':'career';for(const k in V){document.getElementById(k).hidden=k!==cur;document.getElementById(V[k]).setAttribute('aria-selected',k===cur);}if(show.last!==cur){show.last=cur;if(cur!=='career'){const c=()=>window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:location.pathname+'#'+cur,title:'Tab: '+cur});window.goatcounter&&window.goatcounter.count?c():setTimeout(c,1500);}}};
 window.addEventListener('hashchange',()=>{show();if(location.hash==='#speaking'||location.hash==='#portfolio')window.scrollTo(0,0);});
 document.getElementById('ychips').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();document.getElementById('y'+a.dataset.y).scrollIntoView({behavior:'smooth'});});
 show();if(location.hash==='#portfolio'||location.hash==='#speaking')requestAnimationFrame(()=>window.scrollTo(0,0));
@@ -424,5 +424,6 @@ show();if(location.hash==='#portfolio'||location.hash==='#speaking')requestAnima
 const dg=document.getElementById('dots');let h='';for(let r=0;r<6;r++)for(let c=0;c<8;c++)h+=`<circle cx="${430+c*28}" cy="${40+r*28}" r="2" fill="#7f8fb8" opacity="${(0.25+0.6*c/7).toFixed(2)}"/>`;dg.innerHTML=h;
 }
 </script>
+<script data-goatcounter="https://catrinelfratean.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
