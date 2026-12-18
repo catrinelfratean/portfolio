@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FDPM &amp; FDE Masterclass Hub</title>
+  <meta name="claude:search" content="A tabbed website explaining Forward Deployed Product Manager and Forward Deployed Engineer roles. Visitors browse market numbers, a history timeline, a role comparison table, company profiles and an aggregated job description with a self-assessment checklist and skills radar. Light, airy design with soft cards and charts; a career guide or explainer hub." />
+  <meta name="description" content="Why enterprise AI moved the bottleneck from model capability to embedded deployment: history, roles, companies, an aggregated Forward Deployed PM job description and a skills readiness kit." />
+  <meta name="author" content="Catrinel Fratean" />
+  <meta name="theme-color" content="#FAF9F6" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="FDPM &amp; FDE Masterclass Hub" />
+  <meta property="og:description" content="The Forward Deployed Shift: history, roles, companies, an aggregated FDPM job description and a readiness kit." />
+  <meta name="twitter:card" content="summary" />
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="assets/css/tailwind.css" />
+  <link rel="stylesheet" href="assets/css/site.css" />
+
+  <script defer src="assets/vendor/chart.umd.min.js"></script>
+  <script defer src="assets/js/app.js"></script>
+</head>
+<body>
+
+  <!-- Persistent Sticky Translucent Header -->
+  <header class="sticky top-0 z-40 bg-[#FAF9F6]/85 backdrop-blur-md">
+    <div class="max-w-[1220px] mx-auto px-5 md:px-10 h-16 flex items-center justify-between gap-3">
+      <button onclick="switchTab('overview')" class="flex items-center gap-2.5 shrink-0 text-left focus:outline-none focus:ring-2 focus:ring-tealbrand/30 rounded-full pr-2">
+        <span class="w-8 h-8 rounded-xl bg-ink text-white flex items-center justify-center font-serif text-sm font-medium shadow-sm">F</span>
+        <span class="font-serif text-[16px] font-medium tracking-tight text-ink hidden sm:inline">FDPM &amp; FDE Hub</span>
+      </button>
+
+      <nav aria-label="Primary Tabs" class="flex items-center gap-1 overflow-x-auto no-scrollbar py-1">
+        <button data-tab="overview" onclick="switchTab('overview')" class="nav-pill px-3.5 py-1.5 rounded-full text-[13px] font-medium whitespace-nowrap transition-all bg-ink text-white shadow-sm">Overview</button>
+        <button data-tab="history" onclick="switchTab('history')" class="nav-pill px-3.5 py-1.5 rounded-full text-[13px] font-medium whitespace-nowrap transition-all text-slatebody hover:bg-white hover:text-ink">History</button>
+        <button data-tab="roles" onclick="switchTab('roles')" class="nav-pill px-3.5 py-1.5 rounded-full text-[13px] font-medium whitespace-nowrap transition-all text-slatebody hover:bg-white hover:text-ink">Roles</button>
+        <button data-tab="companies" onclick="switchTab('companies')" class="nav-pill px-3.5 py-1.5 rounded-full text-[13px] font-medium whitespace-nowrap transition-all text-slatebody hover:bg-white hover:text-ink">Companies</button>
+        <button data-tab="jd" onclick="switchTab('jd')" class="nav-pill px-3.5 py-1.5 rounded-full text-[13px] font-medium whitespace-nowrap transition-all text-slatebody hover:bg-white hover:text-ink">Aggregated JD</button>
+        <button data-tab="stack" onclick="switchTab('stack')" class="nav-pill px-3.5 py-1.5 rounded-full text-[13px] font-medium whitespace-nowrap transition-all text-slatebody hover:bg-white hover:text-ink">Skills &amp; Stack</button>
+        <button data-tab="sources" onclick="switchTab('sources')" class="nav-pill px-3.5 py-1.5 rounded-full text-[13px] font-medium whitespace-nowrap transition-all text-slatebody hover:bg-white hover:text-ink">Sources</button>
+      </nav>
+
+    </div>
+  </header>
+
+  <main class="max-w-[1220px] mx-auto px-5 md:px-10 py-10 md:py-16">
+
+    <!-- TAB 1: OVERVIEW & MARKET SIGNAL -->
+    <section id="tab-overview" class="tab-panel active space-y-14 md:space-y-16">
+      <div class="max-w-3xl mx-auto text-center space-y-6 pt-2">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-tintgreen text-emeraldbrand text-xs font-semibold">
+          <span class="w-1.5 h-1.5 rounded-full bg-emeraldbrand"></span>
+          <span>FDPM &amp; FDE Masterclass Hub · December 2026</span>
+        </div>
+        <h1 class="font-serif text-4xl sm:text-5xl md:text-[56px] font-medium tracking-tight leading-[1.12] text-ink">
+          The Forward Deployed Shift
+        </h1>
+        <p class="text-base sm:text-lg text-slatebody leading-relaxed max-w-2xl mx-auto">
+          Why enterprise AI moved the bottleneck from model capability to embedded deployment, messy production reality, and sharp product judgment.
+        </p>
+        <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
+          <button onclick="switchTab('jd')" class="px-6 py-3 rounded-full bg-ink text-white text-sm font-semibold shadow-sm hover:opacity-95 transition-opacity">
+            Explore Aggregated JD
+          </button>
+        </div>
+      </div>
+
+      <!-- 5 Animated KPI Cards -->
+      <div class="space-y-4">
+        <div class="font-mono text-[11px] uppercase tracking-widest text-tealbrand font-semibold">Market Pulse · Click any metric for source</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5" id="kpiGrid"></div>
+        <div id="kpiPopover" class="hidden rounded-2xl bg-tintblue p-5 text-sm text-ink shadow-sm flex items-start justify-between gap-4">
+          <div id="kpiPopoverText"></div>
+          <button onclick="document.getElementById('kpiPopover').classList.add('hidden')" class="text-xs font-semibold text-slatebody hover:text-ink shrink-0">Close</button>
+        </div>
+      </div>
+
+      <!-- 2 Interactive Chart.js Charts -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div class="soft-card p-7 md:p-9 space-y-6 flex flex-col justify-between">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+            <div>
+              <span class="font-mono text-[11px] uppercase tracking-widest text-tealbrand font-semibold">Hiring Velocity</span>
+              <h2 class="font-serif text-2xl font-medium text-ink mt-1">Job Postings Surge</h2>
+              <p class="text-xs text-slatebody mt-1">Verified endpoints only. Toggle US YoY vs European monthly new postings.</p>
+            </div>
+            <div class="inline-flex p-1 rounded-full bg-tintblue gap-1 self-start shrink-0">
+              <button id="toggleUSChart" onclick="setVelocityChart('us')" class="px-3 py-1 rounded-full text-xs font-semibold bg-ink text-white transition-all">US YoY</button>
+              <button id="toggleEUChart" onclick="setVelocityChart('eu')" class="px-3 py-1 rounded-full text-xs font-semibold text-slatebody hover:text-ink transition-all">EU Monthly</button>
+            </div>
+          </div>
+          <div class="relative h-[260px] w-full">
+            <canvas id="chartVelocity"></canvas>
+          </div>
+          <div id="velocityCaption" class="rounded-2xl bg-tintblue p-4 text-xs text-slatebody">
+            Indeed data: US FDE postings jumped from 643 in April 2025 to 5,330 in April 2026 (+729% YoY).
+          </div>
+        </div>
+
+        <div class="soft-card p-7 md:p-9 space-y-6 flex flex-col justify-between">
+          <div>
+            <span class="font-mono text-[11px] uppercase tracking-widest text-plumbrand font-semibold">Capital Commitments</span>
+            <h2 class="font-serif text-2xl font-medium text-ink mt-1">2026 Deployment Bets ($B)</h2>
+            <p class="text-xs text-slatebody mt-1">Click any bar for source notes on each reported commitment.</p>
+          </div>
+          <div class="relative h-[260px] w-full">
+            <canvas id="chartBets"></canvas>
+          </div>
+          <div id="betsCaption" class="rounded-2xl bg-tintplum p-4 text-xs text-slatebody">
+            OpenAI Deployment Co. ($4.0B+, May 2026): Tomoro acquisition (~150 specialists) focused on embedded enterprise rollouts.
+          </div>
+        </div>
+      </div>
+
+      <!-- Traditional AI Project vs Forward Deployed Model -->
+      <div class="space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <h2 class="font-serif text-2xl md:text-3xl font-medium text-ink">Core Shift in Operating Model</h2>
+          <div class="inline-flex flex-wrap items-center gap-2 px-4 py-2 rounded-full bg-tintwarm text-xs font-medium text-ink">
+            <span class="text-slatebody">From</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-white text-slatebody font-semibold">"Can we build it?"</span>
+            <span class="font-mono text-tealbrand font-semibold">to</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-tealbrand text-white font-semibold">"Will it create value?"</span>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="rounded-3xl bg-tintwarm p-8 space-y-4">
+            <div class="font-mono text-[11px] uppercase tracking-widest text-mutedstone font-semibold">Traditional AI Project</div>
+            <h3 class="font-serif text-2xl font-medium text-ink">Build First, Hope for Adoption</h3>
+            <ul class="space-y-2.5 text-sm text-slatebody">
+              <li class="p-3 rounded-2xl bg-white/80">1. Build model on clean exports</li>
+              <li class="p-3 rounded-2xl bg-white/80">2. Deploy demo to staging</li>
+              <li class="p-3 rounded-2xl bg-white/80">3. Assume adoption follows deployment</li>
+            </ul>
+          </div>
+          <div class="rounded-3xl bg-tintgreen p-8 space-y-4">
+            <div class="font-mono text-[11px] uppercase tracking-widest text-emeraldbrand font-semibold">Forward Deployed Model</div>
+            <h3 class="font-serif text-2xl font-medium text-ink">Embed First, Measure Outcomes</h3>
+            <ul class="space-y-2.5 text-sm text-ink">
+              <li class="p-3 rounded-2xl bg-white">1. Understand real business workflow</li>
+              <li class="p-3 rounded-2xl bg-white">2. Fix messy data &amp; context on-site</li>
+              <li class="p-3 rounded-2xl bg-white">3. Ship production AI, measure outcomes &amp; iterate</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive 2030 Poll -->
+      <div class="soft-card p-8 md:p-10 space-y-6">
+        <div class="max-w-2xl">
+          <span class="font-mono text-[11px] uppercase tracking-widest text-amberbrand font-semibold">Community Poll</span>
+          <h3 class="font-serif text-2xl md:text-3xl font-medium text-ink mt-1">Which skill will matter more by 2030?</h3>
+          <p class="text-sm text-slatebody mt-1">Building AI or Deploying AI successfully? Vote to view the breakdown (saved locally in your browser).</p>
+        </div>
+        <div id="pollOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+        <button id="pollReset" onclick="resetPoll()" class="hidden text-xs font-semibold text-tealbrand hover:underline">Change my vote</button>
+      </div>
+
+      <!-- Reach Out & Continue the Conversation LinkedIn Card -->
+      <div class="rounded-3xl bg-tintblue p-8 md:p-12 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+        <div class="space-y-3 max-w-2xl">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white text-linkedin font-mono text-[11px] font-semibold">
+            <span>linkedin.com/in/catrinelfratean</span>
+          </span>
+          <h3 class="font-serif text-2xl md:text-3xl font-medium text-ink">Reach Out &amp; Continue the Conversation</h3>
+          <p class="text-sm md:text-base text-slatebody leading-relaxed">
+            Want to share perspectives on the FDPM and FDE shift, ask questions about breaking into embedded AI roles, or discuss the 2030 poll? Connect directly on LinkedIn.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <a href="https://www.linkedin.com/in/catrinelfratean/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-linkedin text-white text-sm font-semibold shadow-sm hover:opacity-95 transition-opacity">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/>
+            </svg>
+            <span>Reach out on LinkedIn</span>
+          </a>
+          <button onclick="copyLinkedInURL()" class="px-5 py-3 rounded-full bg-white text-ink text-sm font-semibold shadow-sm hover:bg-tintwarm transition-colors">
+            Copy profile URL
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: HISTORY & EVOLUTION -->
+    <section id="tab-history" class="tab-panel space-y-14 md:space-y-16">
+      <div class="max-w-2xl space-y-3">
+        <span class="font-mono text-[11px] uppercase tracking-widest text-tealbrand font-semibold">Timeline · Late 2000s to 2026</span>
+        <h2 class="font-serif text-3xl md:text-4xl font-medium text-ink">History &amp; Evolution of Forward Deployment</h2>
+        <p class="text-sm md:text-base text-slatebody">Click any milestone node to inspect how Palantir's Delta and Echo split evolved into today's FDE and FDPM pod.</p>
+      </div>
+
+      <div class="space-y-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4" id="timelineNodes"></div>
+        <div id="timelineDetail" class="soft-card p-8 md:p-10 space-y-4"></div>
+      </div>
+
+      <!-- The Modern Delivery Trio -->
+      <div class="space-y-6">
+        <div class="max-w-2xl">
+          <span class="font-mono text-[11px] uppercase tracking-widest text-emeraldbrand font-semibold">Pod Architecture</span>
+          <h3 class="font-serif text-2xl md:text-3xl font-medium text-ink mt-1">The Modern Delivery Trio</h3>
+          <p class="text-sm text-slatebody mt-1">Typical pod ratio: roughly 1 FDPM per 2 to 3 FDEs.</p>
+        </div>
+        <div class="soft-card p-8 md:p-10">
+          <div class="grid grid-cols-1 md:grid-cols-5 gap-4 items-center">
+            <div class="rounded-3xl bg-tintgreen p-6 text-center space-y-1.5">
+              <div class="font-mono text-[11px] uppercase font-semibold text-emeraldbrand">Evolved Echo</div>
+              <div class="font-serif text-2xl font-medium text-ink">FDPM</div>
+              <p class="text-xs text-slatebody">What &amp; Why</p>
+            </div>
+            <div class="flex justify-center text-tealbrand font-mono text-sm font-semibold">with</div>
+            <div class="rounded-3xl bg-tintblue p-6 text-center space-y-1.5">
+              <div class="font-mono text-[11px] uppercase font-semibold text-tealbrand">Delta</div>
+              <div class="font-serif text-2xl font-medium text-ink">FDE</div>
+              <p class="text-xs text-slatebody">How &amp; Ship</p>
+            </div>
+            <div class="flex justify-center text-plumbrand font-mono text-sm font-semibold">feeds</div>
+            <div class="rounded-3xl bg-tintplum p-6 text-center space-y-1.5">
+              <div class="font-mono text-[11px] uppercase font-semibold text-plumbrand">Multi-Tenant</div>
+              <div class="font-serif text-2xl font-medium text-ink">Core Platform PM</div>
+              <p class="text-xs text-slatebody">Scale to All</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Travel Retailer Case Study -->
+      <div class="space-y-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="max-w-2xl">
+            <span class="font-mono text-[11px] uppercase tracking-widest text-amberbrand font-semibold">Case Study · Mind the Product (Oct 2026)</span>
+            <h3 class="font-serif text-2xl md:text-3xl font-medium text-ink mt-1">Travel Retailer Integration Story</h3>
+            <p class="text-sm text-slatebody mt-1">Toggle between remote support assumptions and embedded FDPM discovery.</p>
+          </div>
+          <div class="inline-flex p-1 rounded-full bg-tintblue gap-1 self-start">
+            <button id="csBtnTrad" onclick="setCaseStudy('trad')" class="px-4 py-1.5 rounded-full text-xs font-semibold bg-ink text-white transition-all">What Remote Support Missed</button>
+            <button id="csBtnEmb" onclick="setCaseStudy('emb')" class="px-4 py-1.5 rounded-full text-xs font-semibold text-slatebody hover:text-ink transition-all">What Embedded FDPM Discovered</button>
+          </div>
+        </div>
+        <div class="soft-card p-8 md:p-10 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+          <div id="csSvg" class="rounded-2xl bg-canvas p-6 flex items-center justify-center min-h-[190px]"></div>
+          <div id="csCopy" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <!-- Future Role Trajectory Strip -->
+      <div class="space-y-5">
+        <h3 class="font-serif text-2xl font-medium text-ink">Future Role Trajectory</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="rounded-3xl bg-tintwarm p-6 space-y-1">
+            <div class="font-mono text-xs font-semibold text-mutedstone">2020</div>
+            <div class="font-serif text-xl font-medium text-ink">Software Engineer</div>
+          </div>
+          <div class="rounded-3xl bg-tintblue p-6 space-y-1">
+            <div class="font-mono text-xs font-semibold text-tealbrand">2023</div>
+            <div class="font-serif text-xl font-medium text-ink">AI Engineer</div>
+          </div>
+          <div class="rounded-3xl bg-ink text-white p-6 space-y-1 shadow-md">
+            <div class="font-mono text-xs font-semibold text-teal-300">2026 · Current</div>
+            <div class="font-serif text-xl font-medium">FDE &amp; FDPM</div>
+          </div>
+          <div class="rounded-3xl bg-tintplum p-6 space-y-1">
+            <div class="font-mono text-xs font-semibold text-plumbrand">2030</div>
+            <div class="font-serif text-xl font-medium text-ink">AI Systems Architect</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ROLE COMPARISON & DIFFERENCES -->
+    <section id="tab-roles" class="tab-panel space-y-14 md:space-y-16">
+      <div class="max-w-2xl space-y-3">
+        <span class="font-mono text-[11px] uppercase tracking-widest text-plumbrand font-semibold">Role Matrix</span>
+        <h2 class="font-serif text-3xl md:text-4xl font-medium text-ink">Role Comparison &amp; Differences</h2>
+        <p class="text-sm md:text-base text-slatebody">Select 2 to 6 roles below to compare focus, ownership, scope, technical depth, and typical failure modes.</p>
+      </div>
+
+      <div class="space-y-5">
+        <div class="flex flex-wrap gap-2" id="roleFilterPills"></div>
+        <div class="soft-card overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[740px]" id="roleMatrix"></table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 Flip Cards: Assumption vs Field Reality -->
+      <div class="space-y-6">
+        <div class="max-w-2xl">
+          <span class="font-mono text-[11px] uppercase tracking-widest text-tealbrand font-semibold">Click to Flip</span>
+          <h3 class="font-serif text-2xl md:text-3xl font-medium text-ink mt-1">What People Assume vs. Reality in the Field</h3>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" id="flipCardsGrid"></div>
+      </div>
+
+      <!-- Title Arbitrage Caution Card -->
+      <div class="rounded-3xl bg-tintamber p-8 md:p-10 space-y-3 shadow-sm">
+        <div class="font-mono text-[11px] uppercase tracking-widest text-amberbrand font-semibold">Caution · Tom Hollands (a16z Substack, Jan 27, 2026)</div>
+        <h3 class="font-serif text-2xl font-medium text-ink">Beware "Title Arbitrage"</h3>
+        <p class="text-sm text-slatebody leading-relaxed">
+          Some postings relabel lower-status integration, implementation, or solutions engineering work as "Forward Deployed" to attract stronger talent. Always evaluate the actual job description for post-sale accountability, engineering pairing, and core roadmap influence rather than trusting the job title alone.
+        </p>
+      </div>
+
+      <!-- Traditional Engineer vs FDE 8-row comparison -->
+      <div class="space-y-5">
+        <h3 class="font-serif text-2xl font-medium text-ink">Traditional Engineer vs. Forward Deployed Engineer</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="engCompareGrid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: COMPANIES & PRODUCTS -->
+    <section id="tab-companies" class="tab-panel space-y-12">
+      <div class="max-w-2xl space-y-3">
+        <span class="font-mono text-[11px] uppercase tracking-widest text-tealbrand font-semibold">17-Company Landscape</span>
+        <h2 class="font-serif text-3xl md:text-4xl font-medium text-ink">Which Companies &amp; Products Use Which</h2>
+        <p class="text-sm md:text-base text-slatebody">Filter by delivery model or search by company name. Click any card for the slide-over dossier.</p>
+      </div>
+
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="flex flex-wrap gap-2" id="companyFilters"></div>
+        <input id="companySearch" type="search" oninput="renderCompanies()" placeholder="Search company or product..." class="w-full lg:w-72 px-4 py-2.5 rounded-full bg-white text-sm text-ink shadow-sm focus:outline-none focus:ring-2 focus:ring-tealbrand/30" />
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="companyGrid"></div>
+
+      <!-- Compensation Benchmark Chart -->
+      <div class="soft-card p-8 md:p-10 space-y-5">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-widest text-emeraldbrand font-semibold">Verified Live JD Ranges</span>
+          <h3 class="font-serif text-2xl font-medium text-ink mt-1">Compensation Benchmark Chart ($K)</h3>
+          <p class="text-xs text-slatebody mt-1">Floating horizontal range bars comparing verified live postings from Tribe AI and SpruceID.</p>
+        </div>
+        <div class="relative h-[260px] w-full">
+          <canvas id="chartCompBench"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: AGGREGATED JD -->
+    <section id="tab-jd" class="tab-panel space-y-10">
+      <div class="max-w-3xl space-y-3 no-print">
+        <span class="font-mono text-[11px] uppercase tracking-widest text-tealbrand font-semibold">Core Feature · Export Ready</span>
+        <h2 class="font-serif text-3xl md:text-4xl font-medium text-ink">Aggregated Forward Deployed PM Job Description</h2>
+        <p class="text-sm text-slatebody">Synthesized from live Tribe AI and SpruceID postings, Mind the Product (Oct 2026), and market benchmarks from Scale AI, Cresta, Fin, Abridge, Accenture, and Palantir Echo lineage.</p>
+      </div>
+
+      <!-- Top Control Bar -->
+      <div class="soft-card p-6 md:p-8 space-y-6 no-print">
+        <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+          <div class="flex flex-wrap gap-2" id="jdArchPills">
+            <button data-arch="blended" onclick="setJDArch('blended')" class="arch-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-ink text-white transition-all">Blended Master Archetype</button>
+            <button data-arch="services" onclick="setJDArch('services')" class="arch-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-tintblue text-slatebody hover:text-ink transition-all">Enterprise AI Services (Tribe AI)</button>
+            <button data-arch="public" onclick="setJDArch('public')" class="arch-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-tintblue text-slatebody hover:text-ink transition-all">Public Sector &amp; Regulated (SpruceID)</button>
+            <button data-arch="pod" onclick="setJDArch('pod')" class="arch-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-tintblue text-slatebody hover:text-ink transition-all">AI SaaS Platform Pod</button>
+          </div>
+          <div class="inline-flex p-1 rounded-full bg-tintblue gap-1 self-start shrink-0">
+            <button data-sen="mid" onclick="setJDSen('mid')" class="sen-pill px-3 py-1 rounded-full text-xs font-semibold text-slatebody transition-all">Associate / Mid</button>
+            <button data-sen="senior" onclick="setJDSen('senior')" class="sen-pill px-3 py-1 rounded-full text-xs font-semibold bg-white text-ink shadow-sm transition-all">Senior</button>
+            <button data-sen="lead" onclick="setJDSen('lead')" class="sen-pill px-3 py-1 rounded-full text-xs font-semibold text-slatebody transition-all">Lead / Principal</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-5">
+            <label class="inline-flex items-center gap-2 text-xs font-semibold text-ink cursor-pointer">
+              <input type="checkbox" id="toggleSrcTags" checked onchange="document.body.classList.toggle('hide-sources', !this.checked)" class="w-4 h-4 accent-[#0E7C7B] rounded" />
+              <span>Show Source Attribution Tags</span>
+            </label>
+            <label class="inline-flex items-center gap-2 text-xs font-semibold text-ink cursor-pointer">
+              <input type="checkbox" id="toggleSelfMatch" checked onchange="toggleSelfMatchMode(this.checked)" class="w-4 h-4 accent-[#0E7C7B] rounded" />
+              <span>Self-Match Mode</span>
+            </label>
+            <label class="inline-flex items-center gap-2 text-xs font-semibold text-ink cursor-pointer">
+              <input type="checkbox" id="toggleExportLinkedIn" class="w-4 h-4 accent-[#0A66C2] rounded" />
+              <span>Include creator LinkedIn link in exported Markdown</span>
+            </label>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="copyJDMarkdown()" class="px-4 py-2 rounded-full bg-tintblue text-xs font-semibold text-ink hover:bg-tintwarm transition-all">Copy Markdown</button>
+            <button onclick="downloadJDMarkdown()" class="px-4 py-2 rounded-full bg-tealbrand text-xs font-semibold text-white hover:opacity-90 transition-all">Download .md</button>
+            <button onclick="window.print()" class="px-4 py-2 rounded-full bg-ink text-xs font-semibold text-white hover:opacity-90 transition-all">Print Clean View</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- JD Document + Self-Match Sidebar -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <article id="jdDocument" class="lg:col-span-8 soft-card p-8 md:p-11 space-y-10"></article>
+
+        <aside id="matchSidebar" class="lg:col-span-4 space-y-6 lg:sticky lg:top-24 no-print">
+          <div class="soft-card p-7 space-y-5">
+            <div>
+              <span class="font-mono text-[11px] uppercase tracking-widest text-emeraldbrand font-semibold">Interactive Tracker</span>
+              <h3 class="font-serif text-xl font-medium text-ink mt-1">Role Match Score</h3>
+              <p class="text-xs text-slatebody mt-1">Check off qualifications inside the JD to compute your fit percentage and gap guidance.</p>
+            </div>
+            <div class="space-y-2">
+              <div class="flex items-end justify-between">
+                <span class="font-mono text-3xl font-semibold text-ink" id="matchPct">0%</span>
+                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-tintblue text-ink" id="matchTier">Transition Track</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-tintblue overflow-hidden">
+                <div id="matchBar" class="h-full rounded-full bg-tealbrand transition-all duration-300" style="width: 0%"></div>
+              </div>
+              <div class="text-xs text-slatebody" id="matchCount">0 of 0 checked</div>
+              <div class="rounded-2xl bg-tintwarm p-4 text-xs text-slatebody leading-relaxed" id="matchTip">Check any requirement you already meet to generate a focused gap tip.</div>
+            </div>
+            <button onclick="resetJDChecks()" class="text-xs font-semibold text-tealbrand hover:underline">Reset checklist</button>
+          </div>
+
+          <div class="rounded-3xl bg-tintamber p-6 space-y-2">
+            <div class="font-mono text-[11px] uppercase tracking-widest text-amberbrand font-semibold">Transparent Link Notice</div>
+            <p class="text-xs text-slatebody leading-relaxed">
+              The legacy Tribe AI slug <code>/careers/forward-deployed-product-manager-lead</code> returns "Role not found" and has consolidated into the live <code>/careers/forward-deployed-product-manager</code> listing.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 6: SKILLS, STACK & READINESS -->
+    <section id="tab-stack" class="tab-panel space-y-14 md:space-y-16">
+      <div class="max-w-2xl space-y-3">
+        <span class="font-mono text-[11px] uppercase tracking-widest text-tealbrand font-semibold">Readiness &amp; Craft</span>
+        <h2 class="font-serif text-3xl md:text-4xl font-medium text-ink">Skills, Stack &amp; Readiness</h2>
+        <p class="text-sm md:text-base text-slatebody">Rate your current strengths on the live radar chart, explore the 5-layer stack, and map your transition path.</p>
+      </div>
+
+      <!-- Interactive Radar Chart -->
+      <div class="soft-card p-8 md:p-10 space-y-8">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="font-mono text-[11px] uppercase tracking-widest text-emeraldbrand font-semibold">Persisted Locally</span>
+            <h3 class="font-serif text-2xl font-medium text-ink mt-1">Skill Readiness Radar</h3>
+            <p class="text-xs text-slatebody mt-1">Drag any slider (1 to 5) to update your readiness score in real time.</p>
+          </div>
+          <div class="px-5 py-3 rounded-2xl bg-tintgreen text-center">
+            <div class="font-mono text-[10px] uppercase tracking-wider text-emeraldbrand font-semibold">Overall Score</div>
+            <div class="font-mono text-2xl font-semibold text-ink" id="radarScore">0%</div>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+          <div class="space-y-5" id="radarSliders"></div>
+          <div class="relative h-[320px] w-full">
+            <canvas id="chartRadar"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5-Layer Stack -->
+      <div class="space-y-5">
+        <h3 class="font-serif text-2xl font-medium text-ink">The Modern 5-Layer FDE &amp; FDPM Stack</h3>
+        <div class="space-y-3" id="stackAccordion"></div>
+      </div>
+
+      <!-- Technical + Human Skills Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="rounded-3xl bg-tintblue p-8 space-y-4">
+          <div class="font-mono text-[11px] uppercase tracking-widest text-tealbrand font-semibold">Technical Skills</div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3.5 py-1.5 rounded-full bg-white text-xs font-semibold text-ink shadow-sm">Python</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-white text-xs font-semibold text-ink shadow-sm">SQL</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-white text-xs font-semibold text-ink shadow-sm">APIs</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-white text-xs font-semibold text-ink shadow-sm">Vector Databases</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-white text-xs font-semibold text-ink shadow-sm">LangGraph &amp; Agents</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-white text-xs font-semibold text-ink shadow-sm">Evaluation Systems</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-white text-xs font-semibold text-ink shadow-sm">Cloud Platforms</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-white text-xs font-semibold text-ink shadow-sm">Data Architecture</span>
+          </div>
+        </div>
+        <div class="rounded-3xl bg-tintgreen p-8 space-y-4">
+          <div class="font-mono text-[11px] uppercase tracking-widest text-emeraldbrand font-semibold">Human Skills</div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3.5 py-1.5 rounded-full bg-white text-xs font-semibold text-ink shadow-sm">Communication</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-white text-xs font-semibold text-ink shadow-sm">Customer Discovery</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-white text-xs font-semibold text-ink shadow-sm">Problem Framing</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-white text-xs font-semibold text-ink shadow-sm">Executive Storytelling</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-white text-xs font-semibold text-ink shadow-sm">Requirements Translation</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-white text-xs font-semibold text-ink shadow-sm">Stakeholder Alignment</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Transition Roadmaps -->
+      <div class="space-y-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <h3 class="font-serif text-2xl font-medium text-ink">Transition Roadmaps</h3>
+          <div class="flex flex-wrap gap-2" id="transTabs"></div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="transCards"></div>
+      </div>
+
+      <!-- 5 Non-Negotiable Data & Deployment Principles -->
+      <div class="space-y-5">
+        <h3 class="font-serif text-2xl font-medium text-ink">5 Non-Negotiable Data &amp; Deployment Principles</h3>
+        <div class="space-y-3" id="schemaAccordion"></div>
+      </div>
+    </section>
+
+    <!-- TAB 7: SOURCES & FACT-CHECK LOG -->
+    <section id="tab-sources" class="tab-panel space-y-14 md:space-y-16">
+      <div class="max-w-2xl space-y-3">
+        <span class="font-mono text-[11px] uppercase tracking-widest text-tealbrand font-semibold">Verified References</span>
+        <h2 class="font-serif text-3xl md:text-4xl font-medium text-ink">Sources &amp; Fact-Check Log</h2>
+        <p class="text-sm md:text-base text-slatebody">Every primary source link, dataset note, and editorial correction referenced inside this hub.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="sourcesGrid"></div>
+
+      <div class="space-y-5">
+        <h3 class="font-serif text-2xl font-medium text-ink">Fact-Check Corrections Box</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5" id="factCheckGrid"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Slide-Over Company Drawer -->
+  <div id="drawerOverlay" onclick="if(event.target===this) closeDrawer()" class="fixed inset-0 z-50 bg-ink/30 backdrop-blur-[2px] flex justify-end">
+    <aside id="drawerPanel" class="w-full max-w-md bg-white h-full shadow-2xl flex flex-col overflow-hidden">
+      <div class="p-6 flex items-center justify-between bg-canvas">
+        <span id="drawerTag" class="font-mono text-[11px] font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-tintgreen text-emeraldbrand"></span>
+        <button onclick="closeDrawer()" aria-label="Close drawer" class="w-9 h-9 rounded-full bg-white shadow-sm flex items-center justify-center text-ink hover:bg-tintblue">✕</button>
+      </div>
+      <div id="drawerContent" class="p-7 overflow-y-auto space-y-6 flex-1"></div>
+    </aside>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 px-5 py-3 rounded-full bg-ink text-white text-xs font-semibold shadow-lg">
+    <span id="toastText">Copied</span>
+  </div>
+</body>
+</html>
